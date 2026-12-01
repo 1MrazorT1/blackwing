@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Cours, vidéos et exercices de mathématiques et d'informatique pour chaque classe.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src https://mega.nz https://mega.io https://drive.google.com https://docs.google.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://*.web.app; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src https://mega.nz https://mega.io https://drive.google.com https://docs.google.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://*.web.app; object-src 'none'; base-uri 'none'; form-action 'self'">
 <style>
 :root{
   color-scheme:dark;
@@ -78,6 +78,7 @@ section.block{padding:56px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;position:relative}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
 .badge.maths{background:var(--maths-soft);color:var(--maths)} .badge.info{background:var(--info-soft);color:var(--info)}
+.badge.philo{background:rgba(168,85,247,.15);color:#c084fc} .badge.arabe{background:rgba(244,114,182,.15);color:#f472b6}
 .badge.warn{background:var(--warn-soft);color:var(--warn)} .badge.danger{background:var(--danger-soft);color:var(--danger)} .badge.ok{background:var(--ok-soft);color:var(--ok)}
 .badge.gray{background:#eef0f5;color:#475569}
 .muted{color:var(--muted)} .small{font-size:.88rem}
@@ -99,7 +100,7 @@ section.block{padding:56px 0}
 .search input{width:100%;padding:10px 12px 10px 38px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
 .res{display:flex;flex-direction:column;gap:10px;padding-top:0;overflow:hidden}
 .res .band{height:6px;margin:0 -22px 14px;background:var(--primary-2)}
-.res.maths .band{background:var(--maths)} .res.info .band{background:var(--info)}
+.res.maths .band{background:var(--maths)} .res.info .band{background:var(--info)} .res.philo .band{background:#a855f7} .res.arabe .band{background:#ec4899}
 .res .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .res h3{font-size:1.05rem;margin:4px 0 0}
 .res p{color:var(--muted);margin:0;flex:1;font-size:.95rem}
@@ -245,6 +246,8 @@ footer.foot{background:#070709;border-top:1px solid var(--line)}
 .subj{border:1px solid rgba(255,255,255,.08)}
 .subj.maths{background:radial-gradient(400px 200px at 100% 0,rgba(251,191,36,.28),transparent 70%),linear-gradient(135deg,#1c1407,#3a2606)}
 .subj.info{background:radial-gradient(400px 200px at 100% 0,rgba(45,212,191,.28),transparent 70%),linear-gradient(135deg,#06201d,#0a3a35)}
+.subj.philo{background:radial-gradient(400px 200px at 100% 0,rgba(168,85,247,.30),transparent 70%),linear-gradient(135deg,#150a24,#2a1245)}
+.subj.arabe{background:radial-gradient(400px 200px at 100% 0,rgba(236,72,153,.28),transparent 70%),linear-gradient(135deg,#240a17,#45122b)}
 .subj:hover{border-color:rgba(255,255,255,.22)}
 .subj .ic{background:rgba(255,255,255,.1)}
 .bar{background:rgba(255,255,255,.14)}
@@ -263,6 +266,10 @@ footer.foot{background:#070709;border-top:1px solid var(--line)}
 .offre .cap{background:linear-gradient(transparent,rgba(0,0,0,.88))}
 
 /* ===== Cartes d'offres ===== */
+.offre.img-only{background:#0b0b0f}
+.offre.img-only img{object-fit:cover;object-position:center}
+.offre.img-only .shade{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55) 100%)}
+.offre.img-only .in{justify-content:flex-end;align-items:flex-end}
 .offres{padding:4px 2px 12px}
 .offre{flex:0 0 min(430px,88%);aspect-ratio:16/10;min-height:240px;color:#fff;text-decoration:none;border:1px solid var(--line);
   background:radial-gradient(420px 240px at 100% 0,rgba(225,29,72,.45),transparent 70%),radial-gradient(300px 200px at 0 100%,rgba(251,191,36,.14),transparent 70%),linear-gradient(135deg,#1a0a10,#0b0b0f);
@@ -294,14 +301,18 @@ a.offre:hover{transform:translateY(-4px);border-color:rgba(251,113,133,.55);box-
       (Console Firebase > Paramètres du projet > Vos applications > Web)
    ===================================================================== */
 const firebaseConfig = {
-  apiKey: "AIzaSyAMInzeNYzjlmiz8OKJg6O_yrJCpGG3DrY",
-  authDomain: "blackwing-5f863.firebaseapp.com",
-  databaseURL: "https://blackwing-5f863-default-rtdb.firebaseio.com",
-  projectId: "blackwing-5f863",
-  storageBucket: "blackwing-5f863.firebasestorage.app",
-  messagingSenderId: "275834601563",
-  appId: "1:275834601563:web:dcb8a347bc2a6aeb34bf7e"
+  apiKey: "AIzaSyDsgZQRKKC2lgU_tP0MW7TaLCsWzg-wp90",
+  authDomain: "blackwing-a7c28.firebaseapp.com",
+  databaseURL: "https://blackwing-a7c28-default-rtdb.firebaseio.com",
+  projectId: "blackwing-a7c28",
+  storageBucket: "blackwing-a7c28.firebasestorage.app",
+  messagingSenderId: "326747563800",
+  appId: "1:326747563800:web:e77fda75542ede6b6c206d",
+  measurementId: "G-892J642HMB"
 };
+/* Cette clé n'est PAS un secret (elle identifie seulement le projet). La sécurité repose sur :
+   1) les règles de la base (voir firebase-rules.json), 2) la restriction de la clé API aux domaines du site,
+   3) les « domaines autorisés » dans Firebase Authentication. */
 const SITE_NAME = "Blackwing";
 const WHATSAPP = "21628070403"; // 28 070 403 (Tunisie, indicatif +216)
 const waLink = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
@@ -335,6 +346,8 @@ function h(tag, props, ...kids) {
 }
 
 const ICONS = {
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  quill:'<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>',
   sigma:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
   code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   video:'<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
@@ -369,13 +382,15 @@ function toast(msg) {
 }
 const toDate = v => v ? (v.toDate ? v.toDate() : new Date(v)) : null;
 const fmtDate = v => { const d = toDate(v); return d && !isNaN(d) ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : ""; };
-const normMat = v => { v = String(v || "").toLowerCase(); return v.startsWith("math") ? "maths" : v.startsWith("info") ? "info" : (v || "general"); };
+const normMat = v => { v = String(v || "").toLowerCase(); return v.startsWith("math") ? "maths" : v.startsWith("info") ? "info" : (v.startsWith("philo") ? "philo" : (v.startsWith("arab") || v.startsWith("عرب") ? "arabe" : (v || "general"))); };
 const byOrder = (a, b) => (a.ordre ?? 9999) - (b.ordre ?? 9999) || String(a.titre || "").localeCompare(String(b.titre || ""), "fr", { numeric: true });
 const initials = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase()).join("") || "?";
 
 const SUBJECTS = {
   maths: { label: "Mathématiques", icon: "sigma", blurb: "Algèbre, analyse, géométrie, probabilités…" },
-  info:  { label: "Informatique",  icon: "code",  blurb: "Algorithmique, programmation, bases de données…" }
+  info:  { label: "Informatique",  icon: "code",  blurb: "Algorithmique, programmation, bases de données…" },
+  philo: { label: "Philosophie",   icon: "book",  blurb: "Notions, auteurs, problématiques et dissertation…" },
+  arabe: { label: "Arabe",         icon: "quill", blurb: "Langue, grammaire, textes et expression écrite…" }
 };
 
 /* ---------- Liens : validation stricte + conversion Drive/YouTube ---------- */
@@ -556,7 +571,8 @@ async function loadStudent() {
   state.loadingStudent = false; render();
 }
 const classSubjects = () => (Array.isArray(state.classe?.matieres) && state.classe.matieres.length
-  ? state.classe.matieres.map(normMat) : ["maths", "info"]).filter(m => SUBJECTS[m]);
+  ? state.classe.matieres.map(normMat)
+  : Object.keys(SUBJECTS).filter(m => m === "maths" || m === "info" || state.cours.some(x => x.matiere === m) || state.exercices.some(x => x.matiere === m))).filter(m => SUBJECTS[m]);
 
 /* =====================================================================
    5) ROUTAGE
@@ -647,12 +663,13 @@ function offresUI() {
   if (!list) return h("div", { class: "spin" });
   if (!list.length) return state.pub.errO ? pubError(state.pub.errO) : h("div", { class: "empty" }, "Aucune offre pour le moment.");
   return h("div", { class: "offres", role: "list" }, list.map(o => {
-    const href = waLink(`Bonjour, je souhaite m'inscrire à l'offre : ${o.titre || "Blackwing"}${o.seances ? ` (${o.seances} séances)` : ""}${hasPrice0(o) ? ` — ${o.prix} ${o.devise || "DT"}` : ""}.`), img = parseHttps(o.imageUrl);
+    const href = waLink(`Bonjour, je souhaite m'inscrire à l'offre : ${o.titre || o.id || "Blackwing"}${o.seances ? ` (${o.seances} séances)` : ""}${hasPrice0(o) ? ` — ${o.prix} ${o.devise || "DT"}` : ""}.`), img = parseHttps(o.imageUrl);
     const hasPrice = o.prix !== undefined && o.prix !== null && o.prix !== "";
     const prix = hasPrice ? (isNaN(Number(o.prix)) ? String(o.prix) : Number(o.prix).toLocaleString("fr-FR")) : "";
     const imgEl = img ? h("img", { src: img.href, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }) : null;
     imgEl?.addEventListener("error", () => imgEl.remove());
-    const kids = [imgEl, h("span", { class: "shade" }),
+    const imgOnly = !!img && !o.titre && !o.badge && !o.description && !o.seances && !hasPrice;
+    const kids = imgOnly ? [imgEl, h("span", { class: "shade" }), h("div", { class: "in" }, h("span", { class: "o-cta" }, ico("wa"), "S'inscrire sur WhatsApp"))] : [imgEl, h("span", { class: "shade" }),
       h("div", { class: "in" },
         h("div", { class: "o-top" },
           o.badge ? h("span", { class: "o-badge" }, ico("wing"), o.badge) : h("span"),
@@ -663,7 +680,7 @@ function offresUI() {
         h("div", { class: "o-bot" },
           hasPrice ? h("div", { class: "o-price" }, h("b", null, prix), h("span", null, o.devise || "DT")) : h("span"),
           h("span", { class: "o-cta" }, ico("wa"), "S'inscrire sur WhatsApp")))];
-    return h("a", { class: "offre", role: "listitem", href, target: "_blank", rel: "noopener noreferrer", "aria-label": `S'inscrire via WhatsApp : ${o.titre || "offre"}` }, ...kids);
+    return h("a", { class: "offre" + (imgOnly ? " img-only" : ""), role: "listitem", href, target: "_blank", rel: "noopener noreferrer", "aria-label": `S'inscrire via WhatsApp : ${o.titre || o.id || "offre"}` }, ...kids);
   }));
 }
 
@@ -703,7 +720,7 @@ function gratuitsUI() {
     });
   }
   box.append(h("div", { class: "toolbar" },
-    h("div", { class: "chips" }, chip("all", "Tout"), chip("maths", "Maths"), chip("info", "Informatique")),
+    h("div", { class: "chips" }, chip("all", "Tout"), chip("maths", "Maths"), chip("info", "Informatique"), chip("philo", "Philosophie"), chip("arabe", "Arabe")),
     h("div", { class: "search" }, ico("search"), input)), list);
   fill(); return box;
 }
@@ -941,6 +958,10 @@ async function start() {
     ({ initializeAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, setPersistence,
        indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence } = b);
     const app = initializeApp(firebaseConfig);
+    // Analytics : facultatif, non bloquant, jamais d'identifiant utilisateur envoyé ; ignoré si bloqué (adblock, etc.)
+    import(FB + "firebase-analytics.js").then(async m => {
+      if (firebaseConfig.measurementId && await m.isSupported()) m.getAnalytics(app);
+    }).catch(() => {});
     // initializeAuth sans resolver popup/redirect : évite le chargement de apis.google.com (bloqué par la CSP)
     auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
     onAuthStateChanged(auth, async u => {
