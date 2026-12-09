@@ -289,6 +289,53 @@ a.offre:hover{transform:translateY(-4px);border-color:rgba(251,113,133,.55);box-
 .o-price b{font-size:2.2rem;font-weight:800;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .o-price span{font-size:1rem;font-weight:800;color:#fbbf24}
 .o-cta{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#04210f;font-weight:800;font-size:.88rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+/* ===== Messagerie & séances ===== */
+.nb{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--primary);color:#fff;font-size:.72rem;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+.nb[hidden]{display:none}
+.btn.primary .nb{background:#fff;color:var(--primary)}
+.mini .bar{background:rgba(255,255,255,.12)} .mini .bar i{background:var(--primary-2)}
+.chatcard{padding:0;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chat-head h2{margin:0;font-size:1.1rem} .chat-head p{margin:0}
+.chat{display:flex;flex-direction:column;height:min(66vh,620px);min-height:380px}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:3px;background:#0b0b0e}
+.msgs .day{align-self:center;font-size:.76rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:2px 12px;border-radius:99px;margin:12px 0 8px;text-transform:capitalize}
+.msgs .none{margin:auto;max-width:360px;text-align:center;color:var(--muted)}
+.msg{display:flex;flex-direction:column;max-width:min(80%,520px)}
+.msg.me{align-self:flex-end;align-items:flex-end} .msg.them{align-self:flex-start;align-items:flex-start}
+.bub{padding:9px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.msg.me .bub{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border-bottom-right-radius:5px}
+.msg.them .bub{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .ts{font-size:.7rem;color:var(--muted);margin:2px 6px 8px}
+.composer{border-top:1px solid var(--line);padding:12px 14px;background:var(--surface)}
+.cmp-row{display:flex;gap:10px;align-items:flex-end}
+.cmp-row textarea{flex:1;resize:none;min-height:44px;max-height:120px;padding:11px 14px;border:1px solid #2e2e38;border-radius:14px;background:#0d0d11;color:var(--ink);font:inherit;line-height:1.4}
+.hint{font-size:.74rem;color:var(--muted);margin:6px 2px 0}
+.mail{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.mlist{padding:0;overflow:hidden}
+.mlist .tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.mlist .tools input{width:100%;padding:10px 12px;border:1px solid #2e2e38;border-radius:12px;background:#0d0d11;color:var(--ink);font:inherit}
+.mrows{max-height:min(68vh,640px);overflow:auto}
+.mrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;color:inherit}
+.mrow:hover,.mrow[aria-current="true"]{background:var(--primary-soft)}
+.mrow .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.mrow .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.mrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .l2{display:block;color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow.unread .l2{color:var(--ink);font-weight:600}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--primary);flex:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.mpane{padding:0;overflow:hidden} .mpane.empty{padding:60px 20px;border-style:dashed}
+.mpane .chat{height:min(58vh,540px)}
+.seance-box{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper b{min-width:2ch;text-align:center;font-size:1.1rem}
+.stepper input{width:78px;padding:6px 10px;border:1px solid #2e2e38;border-radius:10px;background:#0d0d11;color:var(--ink);font:inherit}
+.only-mobile{display:none}
+@media(max-width:860px){
+  .mail{grid-template-columns:1fr}
+  .mail.has-sel .mlist{display:none} .mail:not(.has-sel) .mpane{display:none}
+  .only-mobile{display:inline-flex}
+}
 </style>
 </head>
 <body>
@@ -365,7 +412,11 @@ const ICONS = {
   wing:'<path d="M2.5 19c7.5 0 12.5-3.8 15.5-11.5L21.5 3c.4 8-1.8 14-8 17.2-3.7 1.8-8.2 1.2-11-1.2z"/><path d="M8 16.5l7.5-7.5"/><path d="M5.5 18.2l7-9.2"/>',
   wa:'<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.2 2.8 4.7 5 5l1.3-1.3-2-1-.8.7c-.8-.4-1.6-1.2-2-2l.7-.8-1-2z"/>',
   cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
-  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  minus:'<line x1="5" y1="12" x2="19" y2="12"/>'
 };
 function ico(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -467,6 +518,7 @@ function setSeen(k, on) { try { const s = seenSet(); on ? s.add(k) : s.delete(k)
    ===================================================================== */
 const state = {
   ready: false, user: null, profile: null, classe: null, cours: [], exercices: [], unpaid: false,
+  isAdmin: false, unread: 0, adm: { users: null, meta: null, q: "", onlyUnread: false, loaded: false, err: "" },
   loadingStudent: false, studentErr: null,
   pub: { offres: null, gratuits: null, classes: [], errO: null, errG: null },
   filter: { m: "all", q: "" }, loginErr: "", loginInfo: "", fails: 0, lockUntil: 0
@@ -496,6 +548,22 @@ async function dbGet(path, authed = false, ms = 15000) {
       url += `?auth=${encodeURIComponent(await auth.currentUser.getIdToken())}`;
     }
     const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+    if (r.status === 401 || r.status === 403) throw new Error("PERMISSION");
+    if (!r.ok) throw new Error("HTTP_" + r.status);
+    return await r.json();
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("TIMEOUT");
+    throw e;
+  } finally { clearTimeout(t); }
+}
+/* Lecture / écriture authentifiées (API REST). path "" = racine (utile pour les mises à jour multi-chemins). */
+async function dbCall(path, { method = "GET", body, query = "", ms = 15000 } = {}) {
+  if (!auth?.currentUser) throw new Error("NO_AUTH");
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const tok = await auth.currentUser.getIdToken();
+    const url = `${firebaseConfig.databaseURL.replace(/\/$/, "")}/${path}.json?auth=${encodeURIComponent(tok)}${query ? "&" + query : ""}`;
+    const r = await fetch(url, { method, signal: ctl.signal, cache: "no-store", body: body !== undefined ? JSON.stringify(body) : undefined });
     if (r.status === 401 || r.status === 403) throw new Error("PERMISSION");
     if (!r.ok) throw new Error("HTTP_" + r.status);
     return await r.json();
@@ -543,6 +611,13 @@ async function loadStudent() {
   state.loadingStudent = true; state.studentErr = null; state.unpaid = false; render();
   try {
     const uid = state.user.uid;
+    state.isAdmin = false;
+    try { state.isAdmin = (await dbGet(`admins/${encodeURIComponent(uid)}`, true)) === true; } catch {}
+    if (state.isAdmin) {
+      state.profile = { id: uid, nom: "Administration", email: state.user.email };
+      state.classe = null; state.cours = []; state.exercices = [];
+      state.loadingStudent = false; startPoll(); render(); return;
+    }
     const us = await dbGet(`users/${encodeURIComponent(uid)}`, true);
     if (!isObj(us)) throw new Error("NO_PROFILE");
     state.profile = { id: uid, ...us };
@@ -568,7 +643,7 @@ async function loadStudent() {
       : e.message === "TIMEOUT" ? "Le serveur met trop de temps à répondre. Vérifiez votre connexion puis réessayez."
       : "Impossible de charger vos cours. Vérifiez votre connexion ou contactez l'administration.";
   }
-  state.loadingStudent = false; render();
+  state.loadingStudent = false; if (!state.studentErr) startPoll(); render();
 }
 const classSubjects = () => (Array.isArray(state.classe?.matieres) && state.classe.matieres.length
   ? state.classe.matieres.map(normMat)
@@ -582,6 +657,7 @@ const isHome = () => parts().length === 0;
 const go = p => { location.hash = p; };
 
 function render() {
+  runCleanups();
   if (!CONFIGURED) return renderSetup();
   if (!state.ready) { root.replaceChildren(h("div", { class: "spin", role: "progressbar", "aria-label": "Chargement" })); return; }
   const p = parts();
@@ -605,7 +681,8 @@ function goSection(id) {
    ===================================================================== */
 function headerEl() {
   const right = state.user
-    ? [h("button", { class: "btn sm primary", onclick: () => go("#/espace") }, iconLabel("cap", "Mon espace")),
+    ? [h("button", { class: "btn sm primary", onclick: () => go("#/espace") }, iconLabel("cap", state.isAdmin ? "Messagerie" : "Mon espace"), state.isAdmin ? nbEl() : null),
+       state.isAdmin ? null : h("button", { class: "btn sm ghost", onclick: () => go("#/espace/messages"), "aria-label": "Messagerie", title: "Messagerie" }, ico("chat"), nbEl()),
        h("span", { class: "avatar", title: state.profile?.nom || state.user.email }, initials(`${state.profile?.prenom || ""} ${state.profile?.nom || state.user.email}`)),
        h("button", { class: "btn sm ghost", onclick: logout, "aria-label": "Se déconnecter" }, ico("out"))]
     : [h("button", { class: "btn primary", onclick: () => go("#/connexion") }, iconLabel("lock", "Espace élève"))];
@@ -621,7 +698,7 @@ const footerEl = () => h("footer", { class: "foot" }, h("div", { class: "wrap" }
   h("span", null, `© ${new Date().getFullYear()} ${SITE_NAME} — Maths & Informatique`),
   h("span", null, "Accès élèves sur compte fourni par l'établissement")));
 
-async function logout() { await signOut(auth); state.profile = null; state.classe = null; state.cours = []; state.exercices = []; state.unpaid = false; go("#/"); toast("Vous êtes déconnecté."); }
+async function logout() { await signOut(auth); state.profile = null; state.classe = null; state.cours = []; state.exercices = []; state.unpaid = false; resetChatState(); go("#/"); toast("Vous êtes déconnecté."); }
 
 /* =====================================================================
    7) ACCUEIL PUBLIC
@@ -784,7 +861,9 @@ function viewStudent(p) {
   if (state.studentErr) return h("main", { class: "page wrap" }, h("div", { class: "card", style: "max-width:600px;margin:40px auto" },
     h("div", { class: "alert err" }, state.studentErr),
     h("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, h("button", { class: "btn", onclick: loadStudent }, "Réessayer"), h("button", { class: "btn ghost", onclick: logout }, "Se déconnecter"))));
+  if (state.isAdmin) return viewAdmin(p);
   const subj = p[1];
+  if (subj === "messages") return viewChat();
   if (subj && classSubjects().includes(subj)) return viewSubject(subj, p[2] === "exercices" ? "exercices" : "cours");
   return viewDashboard();
 }
@@ -807,14 +886,18 @@ function viewDashboard() {
   return h("main", { class: "page wrap" },
     h("div", { class: "welcome" },
       h("div", null, h("h1", null, `Bonjour, ${name} 👋`), h("p", { class: "muted", style: "margin:0" }, "Voici vos matières. Choisissez-en une pour commencer.")),
-      h("span", { class: "badge" }, ico("cap"), state.classe?.nom || state.profile.classeId)),
+      h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+        h("span", { class: "badge" }, ico("cap"), state.classe?.nom || state.profile.classeId), seancesBadge())),
     h("div", { class: "layout" },
       h("div", null, state.unpaid ? h("div", { class: "alert err" }, "Votre paiement n'est pas encore confirmé : les cours et exercices de votre classe seront débloqués dès sa validation par l'administration. En attendant, les cours gratuits restent accessibles.")
         : cards.length ? h("div", { class: "subj-grid", style: "margin:0" }, cards) : h("div", { class: "empty" }, "Aucune matière n'est configurée pour votre classe.")),
       h("aside", { class: "card side" }, h("h3", null, iconLabel("mega", "Mon compte")),
         h("div", { class: "mini" }, h("b", null, "Classe"), h("span", { class: "muted small" }, state.classe?.nom || state.profile.classeId)),
         h("div", { class: "mini" }, h("b", null, "Paiement"), h("span", { class: "badge " + (state.unpaid ? "danger" : "ok") }, state.unpaid ? "En attente" : "Payé")),
-        h("button", { class: "btn sm", style: "margin-top:12px", onclick: () => goSection("gratuits") }, "Cours gratuits"))));
+        seancesMini(),
+        h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" },
+          h("button", { class: "btn sm primary", onclick: () => go("#/espace/messages") }, iconLabel("chat", "Messagerie"), nbEl()),
+          h("button", { class: "btn sm", onclick: () => goSection("gratuits") }, "Cours gratuits")))));
 }
 
 function viewSubject(m, tab) {
@@ -926,6 +1009,304 @@ function openViewer({ title, sub, blocks, seenKey: sk, onSeen }) {
 addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
 
 /* =====================================================================
+   10 bis) MESSAGERIE (élève ↔ administration) + SÉANCES
+   Données :  chats/{uid}/{idMessage} = { from: "eleve"|"admin", text, at }
+              chatMeta/{uid}          = { nom, email, classeId, last:{from,text,at}, readEleve, readAdmin }
+              users/{uid}             = { …, seancesTotal, seancesUtilisees }
+   Les messages sont relus toutes les 4 s tant que la conversation est ouverte (API REST, comme le reste du site).
+   ===================================================================== */
+const enc = encodeURIComponent;
+const SV = { ".sv": "timestamp" };
+const MSG_MAX = 1000;
+const num = v => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const hhmm = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const clsName = id => state.pub.classes.find(c => c.id === id)?.nom || prettyClass(id);
+function dayLabel(d) {
+  const t = new Date(), y = new Date(Date.now() - 864e5);
+  return d.toDateString() === t.toDateString() ? "Aujourd’hui" : d.toDateString() === y.toDateString() ? "Hier"
+    : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+}
+function shortWhen(at) {
+  const d = new Date(Number(at) || 0);
+  return d.toDateString() === new Date().toDateString() ? hhmm(d) : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+}
+
+/* ---------- nettoyage des minuteries à chaque changement de page ---------- */
+let cleanups = [];
+const onLeave = fn => cleanups.push(fn);
+function runCleanups() { const c = cleanups; cleanups = []; c.forEach(f => { try { f(); } catch {} }); }
+const drafts = {}; // brouillons non envoyés (conservés si la page est redessinée)
+
+/* ---------- séances ---------- */
+function seancesOf(p) {
+  const total = num(p?.seancesTotal), used = num(p?.seancesUtilisees);
+  if (total == null && used == null) return null;
+  const u = used ?? 0;
+  return { total, used: u, left: total == null ? null : Math.max(0, total - u) };
+}
+function seancesBadge() {
+  const s = seancesOf(state.profile); if (!s) return null;
+  if (s.left == null) return h("span", { class: "badge" }, ico("check"), plural(s.used, "séance") + " effectuée" + (s.used > 1 ? "s" : ""));
+  return h("span", { class: "badge " + (s.left === 0 ? "danger" : s.left <= 2 ? "warn" : "ok") }, ico("check"), plural(s.left, "séance") + " restante" + (s.left > 1 ? "s" : ""));
+}
+function seancesMini() {
+  const s = seancesOf(state.profile);
+  if (!s) return h("div", { class: "mini" }, h("b", null, "Séances"), h("span", { class: "muted small" }, "Non renseigné"));
+  const pct = s.total ? Math.min(100, Math.round(s.used / s.total * 100)) : 0;
+  return h("div", { class: "mini" }, h("b", null, "Séances"),
+    h("span", { class: "muted small" }, s.total == null ? `${plural(s.used, "effectuée")}`
+      : `${plural(s.used, "effectuée")} sur ${s.total} · ${plural(s.left, "restante")}`),
+    s.total ? h("div", { class: "bar", style: "margin-top:8px", role: "progressbar", "aria-label": "Séances effectuées", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: `width:${pct}%` })) : null);
+}
+
+/* ---------- pastille « non lu » ---------- */
+function nbEl() { const b = h("span", { class: "nb", "data-chat-badge": "", "aria-label": "Messages non lus" }, state.unread > 9 ? "9+" : String(state.unread)); b.hidden = !state.unread; return b; }
+function setBadge(n) {
+  state.unread = n;
+  document.querySelectorAll("[data-chat-badge]").forEach(b => { b.textContent = n > 9 ? "9+" : String(n); b.hidden = !n; });
+}
+const unreadAdmin = meta => isObj(meta) ? Object.values(meta).filter(m => isObj(m) && isObj(m.last) && m.last.from === "eleve" && Number(m.last.at) > Number(m.readAdmin || 0)).length : 0;
+
+/* ---------- suivi en arrière-plan : non lus + séances (toutes les 15 s) ---------- */
+let pollT = null;
+async function tick() {
+  if (!state.user || document.visibilityState !== "visible") return;
+  try {
+    if (state.isAdmin) { setBadge(unreadAdmin(await dbCall("chatMeta"))); return; }
+    const uid = state.user.uid;
+    const [m, u] = await Promise.all([dbCall(`chatMeta/${enc(uid)}`), dbCall(`users/${enc(uid)}`)]);
+    setBadge(isObj(m) && isObj(m.last) && m.last.from === "admin" && Number(m.last.at) > Number(m.readEleve || 0) ? 1 : 0);
+    if (!isObj(u) || !state.profile) return;
+    if (u.paiement !== state.profile.paiement || u.classeId !== state.profile.classeId || u.actif !== state.profile.actif) return loadStudent();
+    if (u.seancesTotal !== state.profile.seancesTotal || u.seancesUtilisees !== state.profile.seancesUtilisees) {
+      state.profile = { ...state.profile, ...u };
+      const p = parts(); if (p[0] === "espace" && !p[1]) render();
+    }
+  } catch {}
+}
+function startPoll() { stopPoll(); tick(); pollT = setInterval(tick, 15000); }
+function stopPoll() { clearInterval(pollT); pollT = null; }
+function resetChatState() {
+  stopPoll(); setBadge(0); state.isAdmin = false;
+  state.adm = { users: null, meta: null, q: "", onlyUnread: false, loaded: false, err: "" };
+}
+
+/* ---------- composant de conversation (utilisé par l'élève ET par l'administrateur) ---------- */
+function chatPane({ uid, me, emptyText }) {
+  const other = me === "admin" ? "eleve" : "admin";
+  const list = h("div", { class: "msgs", role: "log", "aria-live": "polite", "aria-label": "Messages" });
+  const err = h("div", { class: "alert err", role: "alert", style: "margin:0 0 10px" }); err.hidden = true;
+  const ta = h("textarea", { rows: "1", maxlength: String(MSG_MAX), "aria-label": "Votre message", placeholder: me === "admin" ? "Votre réponse…" : "Écrivez votre message à l’administration…" });
+  ta.value = drafts[uid] || "";
+  const sendBtn = h("button", { class: "btn primary", type: "button" }, ico("send"), "Envoyer");
+  let msgs = [], sig = null, dead = false, sending = false, polling = false, forceBottom = true, readMark = 0, connErr = false;
+
+  const showErr = m => { err.textContent = m; err.hidden = false; };
+  const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; };
+
+  function paint() {
+    const near = list.scrollHeight - list.scrollTop - list.clientHeight < 90;
+    const out = []; let day = "";
+    if (!msgs.length) out.push(h("div", { class: "none" }, emptyText));
+    msgs.forEach(m => {
+      const d = new Date(m.at || Date.now());
+      if (d.toDateString() !== day) { day = d.toDateString(); out.push(h("div", { class: "day" }, dayLabel(d))); }
+      out.push(h("div", { class: "msg " + (m.from === me ? "me" : "them") }, h("div", { class: "bub" }, m.text), h("time", { class: "ts" }, hhmm(d))));
+    });
+    list.replaceChildren(...out);
+    if (near || forceBottom) { forceBottom = false; requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; }); }
+  }
+
+  async function markRead(at) {
+    readMark = at;
+    try {
+      await dbCall(`chatMeta/${enc(uid)}/${me === "admin" ? "readAdmin" : "readEleve"}`, { method: "PUT", body: SV });
+      if (me === "eleve") setBadge(0); else tick();
+    } catch {}
+  }
+
+  async function poll() {
+    if (dead || polling) return; polling = true;
+    try {
+      const v = await dbCall(`chats/${enc(uid)}`, { query: `orderBy=${enc('"$key"')}&limitToLast=200` });
+      if (dead) return;
+      const arr = isObj(v) ? Object.entries(v).filter(([, m]) => isObj(m) && typeof m.text === "string")
+        .map(([key, m]) => ({ key, from: m.from, text: m.text, at: Number(m.at) || 0 })) : [];
+      arr.sort((a, b) => a.at - b.at || a.key.localeCompare(b.key));
+      const s = arr.map(m => m.key).join("|");
+      if (s !== sig) { sig = s; msgs = arr; paint(); }
+      if (connErr) { connErr = false; err.hidden = true; }
+      const lastOther = [...arr].reverse().find(m => m.from === other);
+      if (lastOther && lastOther.at > readMark && document.visibilityState === "visible") markRead(lastOther.at);
+    } catch (e) {
+      if (dead) return;
+      connErr = true;
+      showErr(e.message === "PERMISSION" ? "Accès refusé par la base de données : les règles Firebase de la messagerie ne sont pas encore publiées (voir firebase-rules.json)."
+        : "Connexion impossible pour le moment. Nouvelle tentative automatique…");
+    } finally { polling = false; }
+  }
+
+  async function send() {
+    const text = ta.value.trim();
+    if (!text || sending) return;
+    if (text.length > MSG_MAX) return showErr(`Message trop long (${MSG_MAX} caractères maximum).`);
+    sending = true; sendBtn.disabled = true; err.hidden = true; connErr = false;
+    const mid = `m${Date.now()}_${Math.random().toString(36).slice(2, 6).padEnd(4, "0")}`;
+    const upd = {
+      [`chats/${uid}/${mid}`]: { from: me, text, at: SV },
+      [`chatMeta/${uid}/last`]: { from: me, text: text.slice(0, 120), at: SV }
+    };
+    if (me === "eleve") {
+      const p = state.profile || {};
+      upd[`chatMeta/${uid}/nom`] = ([p.prenom, p.nom].filter(Boolean).join(" ") || state.user.email || "Élève").slice(0, 80);
+      if (state.user.email) upd[`chatMeta/${uid}/email`] = state.user.email;
+      if (p.classeId) upd[`chatMeta/${uid}/classeId`] = String(p.classeId);
+      upd[`chatMeta/${uid}/readEleve`] = SV;
+    } else upd[`chatMeta/${uid}/readAdmin`] = SV;
+    try {
+      await dbCall("", { method: "PATCH", body: upd });
+      ta.value = ""; drafts[uid] = ""; grow(); forceBottom = true;
+      if (me === "eleve") setBadge(0);
+      await poll();
+    } catch (e) {
+      showErr(e.message === "PERMISSION" ? "Message refusé : votre compte n’est pas autorisé à écrire (ou les règles Firebase ne sont pas à jour)."
+        : "Le message n’a pas pu être envoyé. Vérifiez votre connexion puis réessayez.");
+    } finally { sending = false; sendBtn.disabled = false; ta.focus(); }
+  }
+
+  ta.addEventListener("input", () => { drafts[uid] = ta.value; grow(); });
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  sendBtn.addEventListener("click", send);
+
+  const timer = setInterval(() => { if (document.visibilityState === "visible") poll(); }, 4000);
+  const onVis = () => { if (document.visibilityState === "visible") poll(); };
+  document.addEventListener("visibilitychange", onVis);
+  onLeave(() => { dead = true; clearInterval(timer); document.removeEventListener("visibilitychange", onVis); });
+  setTimeout(grow, 0); poll();
+
+  const el = h("div", { class: "chat" }, list,
+    h("div", { class: "composer" }, err, h("div", { class: "cmp-row" }, ta, sendBtn),
+      h("p", { class: "hint" }, "Entrée pour envoyer · Maj + Entrée pour passer à la ligne")));
+  return { el };
+}
+
+/* ---------- côté élève ---------- */
+function viewChat() {
+  const pane = chatPane({ uid: state.user.uid, me: "eleve",
+    emptyText: "Aucun message pour l’instant. Écrivez à l’administration : une question sur un cours, un souci d’accès, une séance, un paiement…" });
+  return h("main", { class: "page wrap" },
+    h("div", { class: "crumb" }, h("button", { class: "btn sm ghost", onclick: () => go("#/espace") }, ico("back"), "Mon espace"), seancesBadge()),
+    h("section", { class: "card chatcard", "aria-label": "Messagerie" },
+      h("div", { class: "chat-head" }, h("span", { class: "avatar" }, ico("wing")),
+        h("div", null, h("h2", null, "Administration Blackwing"), h("p", { class: "muted small" }, "Cette conversation n’est visible que par vous et l’administration."))),
+      pane.el));
+}
+
+/* ---------- côté administrateur : boîte de réception + séances ---------- */
+function seancesBox(uid, onUser) {
+  const box = h("div", { class: "seance-box" }, h("span", { class: "muted small" }, "Chargement des séances…"));
+  let u = null, busy = false;
+  const paint = () => {
+    const used = num(u.seancesUtilisees) ?? 0, total = num(u.seancesTotal);
+    const left = total == null ? null : Math.max(0, total - used);
+    const patch = async obj => {
+      if (busy) return; busy = true;
+      try {
+        await dbCall(`users/${enc(uid)}`, { method: "PATCH", body: obj });
+        u = { ...u, ...obj };
+        if (isObj(state.adm.users?.[uid])) state.adm.users[uid] = { ...state.adm.users[uid], ...obj };
+      } catch { toast("Modification impossible : vérifiez les règles Firebase."); }
+      busy = false; paint();
+    };
+    const minus = h("button", { class: "btn sm", type: "button", "aria-label": "Retirer une séance effectuée", disabled: used <= 0, onclick: () => patch({ seancesUtilisees: used - 1 }) }, ico("minus"));
+    const plus = h("button", { class: "btn sm", type: "button", "aria-label": "Ajouter une séance effectuée", onclick: () => patch({ seancesUtilisees: used + 1 }) }, ico("plus"));
+    const totalIn = h("input", { type: "number", min: "0", step: "1", value: total ?? "", placeholder: "—", "aria-label": "Total de séances" });
+    totalIn.addEventListener("change", () => { const t = num(totalIn.value); patch({ seancesTotal: t == null ? null : Math.max(0, Math.floor(t)) }); });
+    box.replaceChildren(
+      h("div", { class: "stepper" }, h("span", { class: "muted small" }, "Séances effectuées"), minus, h("b", null, String(used)), plus),
+      h("div", { class: "stepper" }, h("span", { class: "muted small" }, "Total acheté"), totalIn),
+      left == null ? h("span", { class: "badge gray" }, "Total non défini")
+        : h("span", { class: "badge " + (left === 0 ? "danger" : left <= 2 ? "warn" : "ok") }, plural(left, "restante")));
+  };
+  dbCall(`users/${enc(uid)}`).then(v => { u = isObj(v) ? v : {}; onUser?.(u); paint(); })
+    .catch(() => box.replaceChildren(h("span", { class: "muted small" }, "Séances indisponibles (accès refusé : mettez à jour les règles Firebase).")));
+  return box;
+}
+
+function viewAdmin(p) {
+  const A = state.adm;
+  const sel = p[1] === "messages" && /^[\w-]{6,128}$/.test(p[2] || "") ? p[2] : null;
+  const rowsBox = h("div", { class: "mrows" });
+  const errBox = h("div", { class: "alert err", style: "margin:12px" }); errBox.hidden = true;
+  const search = h("input", { type: "search", placeholder: "Rechercher un élève…", "aria-label": "Rechercher un élève", value: A.q, oninput: e => { A.q = e.target.value; paintList(); } });
+  const chip = h("button", { class: "chip", "aria-pressed": String(A.onlyUnread), onclick: e => { A.onlyUnread = !A.onlyUnread; e.currentTarget.setAttribute("aria-pressed", String(A.onlyUnread)); paintList(); } }, "Non lus");
+
+  const adminRows = () => [...new Set([...Object.keys(A.users || {}), ...Object.keys(A.meta || {})])].map(uid => {
+    const u = isObj(A.users?.[uid]) ? A.users[uid] : {}, m = isObj(A.meta?.[uid]) ? A.meta[uid] : {};
+    const last = isObj(m.last) ? m.last : null;
+    return { uid, name: [u.prenom, u.nom].filter(Boolean).join(" ") || m.nom || u.email || m.email || uid.slice(0, 8),
+      email: u.email || m.email || "", classeId: u.classeId || m.classeId || "", last,
+      unread: !!last && last.from === "eleve" && Number(last.at) > Number(m.readAdmin || 0) };
+  }).sort((a, b) => (Number(b.last?.at) || 0) - (Number(a.last?.at) || 0) || a.name.localeCompare(b.name, "fr"));
+
+  const rowEl = r => h("button", { class: "mrow" + (r.unread ? " unread" : ""), "aria-current": String(r.uid === sel), onclick: () => go("#/espace/messages/" + r.uid) },
+    h("span", { class: "avatar" }, initials(r.name)),
+    h("span", { class: "txt" },
+      h("span", { class: "l1" }, h("span", { class: "nm" }, r.name), r.last ? h("time", { class: "muted small" }, shortWhen(r.last.at)) : null),
+      h("span", { class: "l2" }, r.last ? (r.last.from === "admin" ? "Vous : " : "") + r.last.text : (r.classeId ? clsName(r.classeId) : "Aucun message"))),
+    r.unread ? h("span", { class: "udot", "aria-label": "Non lu" }) : null);
+
+  function paintList() {
+    const q = A.q.trim().toLowerCase();
+    const rows = adminRows().filter(r => (!A.onlyUnread || r.unread) && (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)));
+    errBox.hidden = !A.err; errBox.textContent = A.err || "";
+    rowsBox.replaceChildren(...(rows.length ? rows.map(rowEl)
+      : [A.loaded ? h("div", { class: "empty", style: "border:0" }, A.onlyUnread ? "Aucun message non lu." : "Aucun élève.") : h("div", { class: "spin" })]));
+  }
+  const permErr = "Lecture refusée par la base : publiez les nouvelles règles Firebase (firebase-rules.json).";
+  async function loadMeta() {
+    if (document.visibilityState !== "visible" && A.loaded) return;
+    try { A.meta = (await dbCall("chatMeta")) || {}; A.err = ""; setBadge(unreadAdmin(A.meta)); }
+    catch (e) { A.err = e.message === "PERMISSION" ? permErr : "Connexion impossible. Nouvelle tentative automatique…"; }
+    paintList();
+  }
+  async function loadUsers() {
+    try { A.users = (await dbCall("users")) || {}; } catch (e) { if (e.message === "PERMISSION") A.err = permErr; }
+    paintList();
+  }
+  paintList();
+  Promise.all([loadUsers(), loadMeta()]).then(() => { A.loaded = true; paintList(); });
+  const t1 = setInterval(loadMeta, 6000), t2 = setInterval(loadUsers, 60000);
+  onLeave(() => { clearInterval(t1); clearInterval(t2); });
+
+  let pane;
+  if (sel) {
+    const nameEl = h("h2", null, "Élève"), subEl = h("p", { class: "muted small" }, "");
+    const known = adminRows().find(r => r.uid === sel);
+    if (known) { nameEl.textContent = known.name; subEl.textContent = [known.email, known.classeId ? clsName(known.classeId) : ""].filter(Boolean).join(" · "); }
+    const box = seancesBox(sel, u => {
+      nameEl.textContent = [u.prenom, u.nom].filter(Boolean).join(" ") || u.email || nameEl.textContent;
+      subEl.textContent = [u.email, u.classeId ? clsName(u.classeId) : "", u.paiement === "paye" ? "Payé" : "Paiement en attente"].filter(Boolean).join(" · ");
+    });
+    const chat = chatPane({ uid: sel, me: "admin", emptyText: "Aucun message avec cet élève. Écrivez le premier message ci-dessous." });
+    pane = h("section", { class: "card chatcard mpane", "aria-label": "Conversation" },
+      h("div", { class: "chat-head" },
+        h("button", { class: "btn sm only-mobile", onclick: () => go("#/espace"), "aria-label": "Retour à la liste" }, ico("back")),
+        h("div", null, nameEl, subEl)),
+      box, chat.el);
+  } else pane = h("section", { class: "card mpane empty muted center" }, "Sélectionnez un élève pour ouvrir la conversation et gérer ses séances.");
+
+  return h("main", { class: "page wrap" },
+    h("div", { class: "welcome" },
+      h("div", null, h("h1", null, "Messagerie"), h("p", { class: "muted", style: "margin:0" }, "Conversations avec les élèves et suivi de leurs séances.")),
+      h("span", { class: "badge" }, ico("cap"), "Administration")),
+    h("div", { class: "mail" + (sel ? " has-sel" : "") },
+      h("aside", { class: "card mlist" }, h("div", { class: "tools" }, search, h("div", { class: "chips" }, chip)), errBox, rowsBox), pane));
+}
+
+
+/* =====================================================================
    11) ÉCRAN DE CONFIGURATION (si Firebase n'est pas encore renseigné)
    ===================================================================== */
 function renderSetup() {
@@ -967,7 +1348,7 @@ async function start() {
     onAuthStateChanged(auth, async u => {
       state.user = u; state.ready = true; bumpIdle();
       if (u) { await loadStudent(); if (parts()[0] === "connexion") go("#/espace"); }
-      else { state.profile = state.classe = null; state.cours = []; state.exercices = []; state.unpaid = false; render(); }
+      else { state.profile = state.classe = null; state.cours = []; state.exercices = []; state.unpaid = false; resetChatState(); render(); }
     });
   } catch (e) {
     console.error(e);
